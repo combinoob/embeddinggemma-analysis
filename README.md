@@ -117,7 +117,7 @@ $$
 Candidate passages are then scored using their alignment with the normalized residual:
 
 $$
-s_{\text{ORR}}(d_j)
+s_{ORR}(d_j)
 =
 \frac{d_j^\top r_k}{\|r_k\|}.
 $$
