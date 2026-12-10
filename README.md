@@ -116,11 +116,7 @@ $$
 
 Candidate passages are then scored using their alignment with the normalized residual:
 
-$$
-s_{ORR}(d_j)
-=
-\frac{d_j^\top r_k}{\|r_k\|}.
-$$
+$$s_{ORR}(d_j)=\frac{d_j^\top r_k}{\|r_k\|}.$$
 
 The study evaluates:
 
@@ -161,18 +157,7 @@ Two consistency objectives are investigated:
 
 Preserves relationships between neighbouring queries and their paraphrases:
 
-$$
-R_Q =
-\frac{1}{N}
-\sum_i
-\frac{1}{|\mathcal{N}(i)|}
-\sum_{j\in\mathcal{N}(i)}
-\left[
-\operatorname{sim}(q_i,q_j)
--
-\operatorname{sim}(q_i',q_j')
-\right]^2.
-$$
+$$R_Q =\frac{1}{N}\sum_i\frac{1}{|\mathcal{N}(i)|}\sum_{j\in\mathcal{N}(i)}\left[\operatorname{sim}(q_i,q_j)-\operatorname{sim}(q_i',q_j')\right]^2.$$
 
 **Retrieval-profile consistency**
 
