@@ -116,7 +116,7 @@ $$
 
 Candidate passages are then scored using their alignment with the normalized residual:
 
-$$s_{ORR}(d_j)=\frac{d_j^\top r_k}{\|r_k\|}.$$
+$$s_\text{ORR}(d_j)=\frac{d_j^\top r_k}{\|r_k\|}.$$
 
 The study evaluates:
 
@@ -157,24 +157,13 @@ Two consistency objectives are investigated:
 
 Preserves relationships between neighbouring queries and their paraphrases:
 
-$$R_Q =\frac{1}{N}\sum_i\frac{1}{|\mathcal{N}(i)|}\sum_{j\in\mathcal{N}(i)}\left[\operatorname{sim}(q_i,q_j)-\operatorname{sim}(q_i',q_j')\right]^2.$$
+$$R_Q =\frac{1}{N}\sum_i\frac{1}{|\mathcal{N}(i)|}\sum_{j\in\mathcal{N}(i)}\left[\text{sim}(q_i,q_j)-\text{sim}(q_i',q_j')\right]^2.$$
 
 **Retrieval-profile consistency**
 
 Preserves the similarity profiles of original and paraphrased queries over shared candidate passages:
 
-$$
-R_{\mathrm{profile}} =
-\frac{1}{N}
-\sum_i
-\frac{1}{|\mathcal{C}_i|}
-\sum_{p\in\mathcal{C}_i}
-\left[
-\operatorname{sim}(q_i,p)
--
-\operatorname{sim}(q_i',p)
-\right]^2.
-$$
+$$R_{\mathrm{profile}} =\frac{1}{N}\sum_i\frac{1}{|\mathcal{C}_i|}\sum_{p\in\mathcal{C}_i}\left[\text{sim}(q_i,p)-\text{sim}(q_i',p)\right]^2.$$
 
 The experiment uses 76 ArguAna queries. Query paraphrases are generated using Groq's API with the `openai/gpt-oss-120b` model.
 
